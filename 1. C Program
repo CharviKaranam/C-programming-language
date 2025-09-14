@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+int main() {
+    // Tokens: keywords, identifiers, constants, operators, separators
+    int a = 10;             // int → keyword (data type), a → identifier, 10 → constant
+    float b = 5.75;         // float → keyword, b → identifier, 5.75 → constant
+    char c = 'X';           // char → keyword, c → identifier, 'X' → character constant
+    double d = 123.456789;  // double → keyword, d → identifier
+    
+    // Operators
+    int sum = a + (int)b;   // + → arithmetic operator, typecasting used here
+
+    // I/O Statements
+    printf("=== Demonstrating Tokens, Data Types, Format Specifiers & I/O ===\n\n");
+
+    // Printing variables with format specifiers
+    printf("Integer a = %d\n", a);          // %d for int
+    printf("Float b = %.2f\n", b);          // %f for float (%.2f → 2 decimal places)
+    printf("Character c = %c\n", c);        // %c for char
+    printf("Double d = %lf\n", d);          // %lf for double
+    printf("Sum of a and b = %d\n", sum);
+
+    // Taking input from user
+    int x;
+    float y;
+    char z;
+
+    printf("\nEnter an integer, a float, and a character: ");
+    scanf("%d %f %c", &x, &y, &z);
+
+    printf("\nYou entered:\n");
+    printf("Integer = %d\n", x);
+    printf("Float = %.2f\n", y);
+    printf("Character = %c\n", z);
+
+    return 0;
+}
