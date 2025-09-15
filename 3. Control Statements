@@ -1,0 +1,54 @@
+#include <stdio.h>
+
+int main() {
+    printf("=== Conditional Statements & Arithmetic Demo ===\n\n");
+
+    // Arithmetic Operations
+    int a = 10, b = 5;
+    printf("a = %d, b = %d\n", a, b);
+    printf("Addition: %d + %d = %d\n", a, b, a+b);
+    printf("Subtraction: %d - %d = %d\n", a, b, a-b);
+    printf("Multiplication: %d * %d = %d\n", a, b, a*b);
+    printf("Division: %d / %d = %d\n", a, b, a/b);
+    printf("Modulus: %d %% %d = %d\n\n", a, b, a%b);
+
+    // Conditional Statements
+    int num;
+    printf("Enter an integer: ");
+    scanf("%d", &num);
+
+    // if
+    if(num > 0)
+        printf("%d is Positive\n", num);
+
+    // if-else
+    else
+        printf("%d is Non-Positive\n", num);
+
+    // if-else if
+    if(num % 2 == 0)
+        printf("%d is Even\n", num);
+    else
+        printf("%d is Odd\n", num);
+
+    // switch statement
+    int choice;
+    printf("\nChoose a number (1-3) to see a message: ");
+    scanf("%d", &choice);
+
+    switch(choice) {
+        case 1:
+            printf("You chose One!\n");
+            break;
+        case 2:
+            printf("You chose Two!\n");
+            break;
+        case 3:
+            printf("You chose Three!\n");
+            break;
+        default:
+            printf("Invalid choice!\n");
+    }
+
+    return 0;
+}
