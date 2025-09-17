@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <string.h>  
+int main() {
+    char str1[50], str2[50], copy[50];
+    int i, length = 0;
+    printf("=== Strings in C Example ===\n\n");
+    printf("Enter a string: ");
+    scanf("%s", str1);   // reads a single word (no spaces)
+    printf("You entered: %s\n\n", str1);
+    printf("=== Using <string.h> Functions ===\n");
+    strcpy(copy, str1);
+    printf("Copied string: %s\n", copy);
+    printf("Enter another string: ");
+    scanf("%s", str2);
+    strcat(str1, str2);
+    printf("After concatenation: %s\n", str1);
+    printf("Length of concatenated string: %lu\n\n", strlen(str1));
+    printf("=== Without Predefined Functions ===\n");
+    for (i = 0; str1[i] != '\0'; i++) {
+        length++;
+    }
+    printf("Manual length of string = %d\n", length);
+    printf("Reversed string: ");
+    for (i = length - 1; i >= 0; i--) {
+        printf("%c", str1[i]);
+    }
+    printf("\n");
+    return 0;
+}
