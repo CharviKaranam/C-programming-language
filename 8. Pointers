@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+int main() 
+{
+    printf("=== Pointers in C ===\n\n");
+    int x = 10;
+    int *p = &x;   // pointer to int
+    printf("Pointer Declaration:\n");
+    printf("x = %d, *p = %d, &x = %p, p = %p\n\n", x, *p, (void*)&x, (void*)p);
+    int arr[5] = {1, 2, 3, 4, 5};
+    int *pa = arr;  // points to first element of array
+    printf("Pointer to Array:\n");
+    for (int i = 0; i < 5; i++) {
+        printf("arr[%d] = %d (using pointer: *(pa+%d) = %d)\n", i, arr[i], i, *(pa+i));
+    }
+    printf("\n");
+    char str[] = "Hello";
+    char *pc = str;  // points to first char in string
+    printf("Pointer to Character String:\n");
+    printf("String = %s\n", pc);
+    printf("First char = %c, Second char = %c\n\n", *pc, *(pc+1));
+    int y = 20;
+    int *p1 = &y;
+    int **pp = &p1;   // pointer to pointer
+    printf("Pointer to Pointer:\n");
+    printf("y = %d, *p1 = %d, **pp = %d\n\n", y, *p1, **pp);
+    const char *names[3] = {"Alice", "Bob", "Charlie"};
+    printf("Array of Pointers:\n");
+    for (int i = 0; i < 3; i++) {
+        printf("names[%d] = %s\n", i, names[i]);
+    }
+    return 0;
+}
