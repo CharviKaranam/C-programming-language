@@ -1,0 +1,46 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Address {
+    char city[20];
+    int pincode;
+};
+
+struct Student {
+    int rollNo;
+    char name[20];
+    struct Address addr;
+};
+
+union Data {
+    int i;
+    float f;
+    char str[20];
+};
+
+int main()
+{
+    printf("=== Structures, Nested Structures, Pointers & Unions ===\n\n");
+    struct Student s1;
+    s1.rollNo = 101;
+    strcpy(s1.name, "Charvi");
+    strcpy(s1.addr.city, "Visakhapatnam");
+    s1.addr.pincode = 530003;
+    printf("Student Details:\n");
+    printf("Roll No: %d\n", s1.rollNo);
+    printf("Name   : %s\n", s1.name);
+    printf("City   : %s\n", s1.addr.city);
+    printf("Pincode: %d\n\n", s1.addr.pincode);
+    struct Student *ptr;
+    ptr = &s1;
+    printf("Accessing through Pointer to Structure:\n");
+    printf("Name: %s, City: %s\n\n", ptr->name, ptr->addr.city);
+    union Data data;
+    data.i = 10;
+    printf("Union with int: %d\n", data.i);
+    data.f = 220.5;
+    printf("Union with float: %.2f\n", data.f);
+    strcpy(data.str, "Hello");
+    printf("Union with string: %s\n", data.str);
+    return 0;
+}
