@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+int add(int a, int b);
+void greet();
+int square(int n);
+void counter();
+
+int main() {
+    int x = 5, y = 7, res;
+    greet();
+    res = add(x, y);
+    printf("Sum = %d\n", res);
+    printf("Square of %d = %d\n", x, square(x));
+    counter();
+    counter();
+    counter();
+    return 0;
+}
+
+int add(int a, int b) {
+    return a + b;
+}
+
+void greet() {
+    printf("Welcome to Functions & Storage Classes Example\n");
+}
+
+int square(int n) {
+    return n * n;
+}
+
+void counter() {
+    static int count = 0;
+    count++;
+    printf("Counter = %d\n", count);
+}
