@@ -1,0 +1,24 @@
+#include <stdio.h>
+
+void callByValue(int a) {
+    a = a + 10;
+    printf("Inside Call by Value: a = %d\n", a);
+}
+
+void callByReference(int *b) {
+    *b = *b + 10;
+    printf("Inside Call by Reference: b = %d\n", *b);
+}
+
+int main() {
+    int x = 5, y = 5;
+    printf("Before Call by Value: x = %d\n", x);
+    callByValue(x);
+    printf("After Call by Value: x = %d\n\n", x);
+
+    printf("Before Call by Reference: y = %d\n", y);
+    callByReference(&y);
+    printf("After Call by Reference: y = %d\n", y);
+
+    return 0;
+}
