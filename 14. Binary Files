@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Student {
+    int id;
+    char name[20];
+    float marks;
+};
+
+int main() {
+    struct Student s[3] = {
+        {1, "Amit", 85.5},
+        {2, "Neha", 90.0},
+        {3, "Raj", 78.2}
+    };
+    struct Student temp;
+    FILE *fp = fopen("students.dat", "wb+");
+    fwrite(s, sizeof(struct Student), 3, fp);
+    fseek(fp, sizeof(struct Student), SEEK_SET);
+    fread(&temp, sizeof(struct Student), 1, fp);
+    printf("ID: %d\nName: %s\nMarks: %.2f\n", temp.id, temp.name, temp.marks);
+    fclose(fp);
+    return 0;
+}
