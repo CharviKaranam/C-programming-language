@@ -1,0 +1,16 @@
+#include <stdio.h>
+#define PI 3.14159
+#define AREA(r) (PI * r * r)
+
+typedef unsigned int uint;
+
+enum Days { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY };
+
+int main() {
+    uint radius = 5;
+    enum Days today = WEDNESDAY;
+    printf("Radius: %u\n", radius);
+    printf("Area of Circle: %.2f\n", AREA(radius));
+    printf("Today is day number: %d\n", today);
+    return 0;
+}
