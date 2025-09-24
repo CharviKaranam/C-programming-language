@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <math.h>
+
+double f(double x) {
+    return x*x*x - x - 2;
+}
+
+int main() {
+    double a, b, mid;
+    int i, maxIter;
+    printf("Enter interval [a, b]: ");
+    scanf("%lf %lf", &a, &b);
+    printf("Enter maximum iterations: ");
+    scanf("%d", &maxIter);
+
+    if (f(a) * f(b) >= 0) {
+        printf("Invalid interval.\n");
+        return 0;
+    }
+
+    for (i = 1; i <= maxIter; i++) {
+        mid = (a + b) / 2.0;
+        if (fabs(f(mid)) < 1e-6) break;
+        if (f(a) * f(mid) < 0)
+            b = mid;
+        else
+            a = mid;
+    }
+
+    printf("Root = %.6lf\n", mid);
+    return 0;
+}
