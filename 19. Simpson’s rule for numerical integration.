@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <math.h>
+
+double f(double x) {
+    return 1/(1 + x*x);
+}
+
+int main() {
+    int n, i;
+    double a, b, h, sum = 0.0;
+    printf("Enter lower limit a: ");
+    scanf("%lf", &a);
+    printf("Enter upper limit b: ");
+    scanf("%lf", &b);
+    printf("Enter number of intervals (even n): ");
+    scanf("%d", &n);
+    h = (b - a) / n;
+    sum = f(a) + f(b);
+    for (i = 1; i < n; i++) {
+        if (i % 2 == 0)
+            sum += 2 * f(a + i * h);
+        else
+            sum += 4 * f(a + i * h);
+    }
+    sum = sum * h / 3;
+    printf("Result of integration = %lf\n", sum);
+    return 0;
+}
